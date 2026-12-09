@@ -5,8 +5,29 @@
         Student Course App
     </a>
 
-    <a href="/students">
-        Students
-    </a>
+    @auth
+        <a href="/courses">
+            Courses
+        </a>
+
+        <a href="/students">
+            Students
+        </a>
+
+        <form action="/logout" method="POST">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
+    @endauth
+
+    @guest
+        <a href="/login">
+            Login
+        </a>
+
+        <a href="/register">
+            Register
+        </a>
+    @endguest
 
 </nav>

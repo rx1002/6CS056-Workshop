@@ -12,6 +12,12 @@
 <a href="/students/create">Create New Student</a>
 
 @if ($students->isNotEmpty())
+<h1>Welcome to Courses</h1>
+
+<form action="{{ url('/logout') }}" method="POST">
+    @csrf
+    <button type="submit">Logout</button>
+</form>
 
 <table border="1" cellpadding="10">
     <thead>
